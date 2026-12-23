@@ -17,11 +17,19 @@ const schema = {
 	'@type': 'Person',
 	name: SITE_TITLE,
 	url: SITE_URL,
-	jobTitle: 'Chief Technology Officer',
+	jobTitle: 'VP Engineering',
 	worksFor: {
 		'@type': 'Organization',
-		name: 'Stac Works',
-		url: 'https://stac.works',
+		name: 'CGI',
+		url: 'https://www.cgi.com',
+	},
+	// Person has no "founder of" property, so state it from the organisation's side.
+	'@reverse': {
+		founder: {
+			'@type': 'Organization',
+			name: 'Stac Works',
+			url: 'https://stac.works',
+		},
 	},
 	image: `${SITE_URL}/headshot.jpg`,
 	sameAs: SOCIAL_LINKS.map((link) => link.href),
@@ -42,8 +50,8 @@ const focus = [
 
 	<Prose class="c-lede">
 		<p>
-			I'm Josh, a <a href="https://www.linkedin.com/in/josh-nesbitt">CTO</a> based in Leeds with over a decade leading
-			engineering in product-led businesses. I also founded{' '}
+			I'm Josh, a <a href="https://www.linkedin.com/in/josh-nesbitt">VP Engineering</a> and former CTO based in Leeds,
+			with over a decade leading engineering in product-led businesses. I also founded{' '}
 			<a href="https://heypresents.com/conference">All Day Hey!</a>, one of the UK's longest-running independent
 			technology conferences, and host <a href="https://heypresents.com/podcast">Off Script</a>, a podcast on
 			engineering leadership and AI.
