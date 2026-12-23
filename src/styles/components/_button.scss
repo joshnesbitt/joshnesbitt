@@ -1,0 +1,19 @@
+@use '../settings' as *;
+
+@layer components {
+	.c-button {
+		@apply inline-block
+					 border
+					 rounded-md
+					 py-2
+					 px-4
+					 text-lg
+					 sm:text-xl
+					 font-medium
+					 transition-colors
+					 duration-150
+					 hover:bg-ink/[0.02];
+
+		border-color: $color-spacer;
+	}
+}
