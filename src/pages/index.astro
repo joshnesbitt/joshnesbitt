@@ -1,6 +1,6 @@
 ---
 import { getPosts } from '../utils/finders';
-import { PAGES, SITE_TITLE, SITE_URL, SOCIAL_LINKS } from '../consts';
+import { JOB_TITLE, PAGES, PERSON_ID, SITE_TITLE, SITE_URL, SOCIAL_LINKS } from '../consts';
 
 import Application from '../layouts/Application.astro';
 import Section from '../components/Section.astro';
@@ -12,19 +12,44 @@ import Directory from '../components/Directory.astro';
 
 const thoughts = await getPosts('thought', 3);
 
+// Person has no "founder of" property, so the organisations point back at the
+// person through @id instead.
 const schema = {
 	'@context': 'https://schema.org',
-	'@type': 'Person',
-	name: SITE_TITLE,
-	url: SITE_URL,
-	jobTitle: 'Chief Technology Officer',
-	worksFor: {
-		'@type': 'Organization',
-		name: 'Stac Works',
-		url: 'https://stac.works',
-	},
-	image: `${SITE_URL}/headshot.jpg`,
-	sameAs: SOCIAL_LINKS.map((link) => link.href),
+	'@graph': [
+		{
+			'@type': 'Person',
+			'@id': PERSON_ID,
+			name: SITE_TITLE,
+			url: SITE_URL,
+			jobTitle: JOB_TITLE,
+			worksFor: {
+				'@type': 'Organization',
+				name: 'CGI',
+				url: 'https://www.cgi.com',
+			},
+			image: `${SITE_URL}/headshot.jpg`,
+			sameAs: SOCIAL_LINKS.map((link) => link.href),
+		},
+		{
+			'@type': 'Organization',
+			name: 'Stac Works',
+			url: 'https://stac.works',
+			founder: { '@id': PERSON_ID },
+		},
+		{
+			'@type': 'Organization',
+			name: 'Hey! Presents',
+			url: 'https://heypresents.com',
+			founder: { '@id': PERSON_ID },
+		},
+		{
+			'@type': 'Organization',
+			name: 'All Day Hey!',
+			url: 'https://heypresents.com/conference',
+			founder: { '@id': PERSON_ID },
+		},
+	],
 };
 
 const focus = [
@@ -42,8 +67,8 @@ const focus = [
 
 	<Prose class="c-lede">
 		<p>
-			I'm Josh, a <a href="https://www.linkedin.com/in/josh-nesbitt">CTO</a> based in Leeds with over a decade leading
-			engineering in product-led businesses. I also founded{' '}
+			I'm Josh, a <a href="https://www.linkedin.com/in/josh-nesbitt">{JOB_TITLE}</a> based in Leeds with over a decade
+			leading engineering in product-led businesses. I also founded{' '}
 			<a href="https://heypresents.com/conference">All Day Hey!</a>, one of the UK's longest-running independent
 			technology conferences, and host <a href="https://heypresents.com/podcast">Off Script</a>, a podcast on
 			engineering leadership and AI.

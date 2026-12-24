@@ -5,8 +5,10 @@
 export const SITE_TITLE = 'Josh Nesbitt';
 export const SITE_HOST = 'joshnesbitt.dev';
 export const SITE_URL = `https://${SITE_HOST}`;
-export const SITE_DESCRIPTION =
-	"I'm Josh, a CTO based in Leeds with over a decade leading engineering in product-led businesses. I also founded All Day Hey!, one of the UK's longest-running independent technology conferences, and host Off Script, a podcast on engineering leadership and AI.";
+// Lets JSON-LD on every page refer to the same person.
+export const PERSON_ID = `${SITE_URL}/#person`;
+export const JOB_TITLE = 'VP Engineering';
+export const SITE_DESCRIPTION = `I'm Josh, a ${JOB_TITLE} based in Leeds with over a decade leading engineering in product-led businesses. I also founded All Day Hey!, one of the UK's longest-running independent technology conferences, and host Off Script, a podcast on engineering leadership and AI.`;
 
 export const SOCIAL_LINKS = [
 	{ label: 'GitHub', href: 'https://github.com/joshnesbitt' },
