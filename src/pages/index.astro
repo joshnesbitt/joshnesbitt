@@ -12,27 +12,34 @@ import Directory from '../components/Directory.astro';
 
 const thoughts = await getPosts('thought', 3);
 
+const personId = `${SITE_URL}/#person`;
+
+// Person has no "founder of" property, so the organisations point back at the
+// person through @id instead.
 const schema = {
 	'@context': 'https://schema.org',
-	'@type': 'Person',
-	name: SITE_TITLE,
-	url: SITE_URL,
-	jobTitle: JOB_TITLE,
-	worksFor: {
-		'@type': 'Organization',
-		name: 'CGI',
-		url: 'https://www.cgi.com',
-	},
-	// Person has no "founder of" property, so state it from the organisation's side.
-	'@reverse': {
-		founder: {
+	'@graph': [
+		{
+			'@type': 'Person',
+			'@id': personId,
+			name: SITE_TITLE,
+			url: SITE_URL,
+			jobTitle: JOB_TITLE,
+			worksFor: {
+				'@type': 'Organization',
+				name: 'CGI',
+				url: 'https://www.cgi.com',
+			},
+			image: `${SITE_URL}/headshot.jpg`,
+			sameAs: SOCIAL_LINKS.map((link) => link.href),
+		},
+		{
 			'@type': 'Organization',
 			name: 'Stac Works',
 			url: 'https://stac.works',
+			founder: { '@id': personId },
 		},
-	},
-	image: `${SITE_URL}/headshot.jpg`,
-	sameAs: SOCIAL_LINKS.map((link) => link.href),
+	],
 };
 
 const focus = [
