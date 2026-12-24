@@ -1,6 +1,6 @@
 ---
 import { getPosts } from '../utils/finders';
-import { JOB_TITLE, PAGES, SITE_TITLE, SITE_URL, SOCIAL_LINKS } from '../consts';
+import { JOB_TITLE, PAGES, PERSON_ID, SITE_TITLE, SITE_URL, SOCIAL_LINKS } from '../consts';
 
 import Application from '../layouts/Application.astro';
 import Section from '../components/Section.astro';
@@ -12,8 +12,6 @@ import Directory from '../components/Directory.astro';
 
 const thoughts = await getPosts('thought', 3);
 
-const personId = `${SITE_URL}/#person`;
-
 // Person has no "founder of" property, so the organisations point back at the
 // person through @id instead.
 const schema = {
@@ -21,7 +19,7 @@ const schema = {
 	'@graph': [
 		{
 			'@type': 'Person',
-			'@id': personId,
+			'@id': PERSON_ID,
 			name: SITE_TITLE,
 			url: SITE_URL,
 			jobTitle: JOB_TITLE,
@@ -37,7 +35,19 @@ const schema = {
 			'@type': 'Organization',
 			name: 'Stac Works',
 			url: 'https://stac.works',
-			founder: { '@id': personId },
+			founder: { '@id': PERSON_ID },
+		},
+		{
+			'@type': 'Organization',
+			name: 'Hey! Presents',
+			url: 'https://heypresents.com',
+			founder: { '@id': PERSON_ID },
+		},
+		{
+			'@type': 'Organization',
+			name: 'All Day Hey!',
+			url: 'https://heypresents.com/conference',
+			founder: { '@id': PERSON_ID },
 		},
 	],
 };

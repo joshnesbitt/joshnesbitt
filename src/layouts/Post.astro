@@ -6,7 +6,7 @@ import PageHeading from '../components/PageHeading.astro';
 import Prose from '../components/Prose.astro';
 import JsonLd from '../components/JsonLd.astro';
 import { ogImagePath } from '../utils/og';
-import { SITE_TITLE, SITE_URL } from '../consts';
+import { PERSON_ID, SITE_TITLE, SITE_URL } from '../consts';
 import { formatMonth } from '../utils/format';
 
 type Props = CollectionEntry<'thought' | 'review'>;
@@ -30,6 +30,7 @@ const schema = {
 	image: ogImageURL.toString(),
 	author: {
 		'@type': 'Person',
+		'@id': PERSON_ID,
 		name: SITE_TITLE,
 		url: SITE_URL,
 	},
